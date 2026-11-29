@@ -1,0 +1,68 @@
+# Matriz de inventario
+INVENTARIO = [
+    [101, "Teclado", 10],
+    [102, "Mouse", 10],
+    [103, "Monitor", 8],
+    [104, "Audifonos", 12],
+    [105, "Parlantes", 10]
+]
+
+
+# Funcion para calcular el reabastecimiento
+def calcular_reabastecimiento(stock_actual, stock_minimo):
+
+    if stock_actual < stock_minimo:
+        cantidad_pedir = stock_minimo - stock_actual
+        return cantidad_pedir
+    else:
+        return 0
+
+
+# Programa principal
+while True:
+
+    print("\nSISTEMA DE CONTROL DE INVENTARIO")
+    print("--------------------------------")
+
+    # Solicitar stock de cada articulo
+    for articulo in INVENTARIO:
+
+        while True:
+            print("\nArticulo:", articulo[1])
+            dato = input("Digite el stock actual: ")
+
+            if dato.isdigit():
+                stock_actual = int(dato)
+                break
+            else:
+                print("\nERROR: Debe digitar un numero.")
+                print("Intente nuevamente.")
+
+        if len(articulo) > 3:
+            articulo[3] = stock_actual
+        else:
+            articulo.append(stock_actual)
+
+
+    # Evaluar y mostrar resultados
+    print("\nREPORTE DE INVENTARIO")
+    print("--------------------------------")
+
+    for articulo in INVENTARIO:
+
+        nombre = articulo[1]
+        stock_minimo = articulo[2]
+        stock_actual = articulo[3]
+
+        cantidad_pedir = calcular_reabastecimiento(
+            stock_actual, stock_minimo
+        )
+
+        print("\nArticulo:", nombre)
+        print("Stock actual:", stock_actual)
+        print("Stock minimo:", stock_minimo)
+        print("Cantidad de unidades a solicitar:", cantidad_pedir)
+
+
+    # Permitir realizar un nuevo inventario
+    input("\nPresione ENTER para ingresar nuevamente el stock...")
